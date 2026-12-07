@@ -5,10 +5,29 @@ import p3 from '../../assets/images/p3.jpeg'
 export const About = () => {
   return (
     <>
-      <section className='text-center py-15'>
-        <p className='mb-4 font-semibold'>About</p>
-        <h2 className='text-6xl font-bold mb-8'>What Makes Luxury Star Unique</h2>
-        <p className='text-2xl w-300 m-auto mb-16'>Luxury Star belives that every stay is the foundation of memorable journey, of felling comfort, Connection and a place of truly belong</p>
+      <section className='bg-white text-center py-15'>
+        <div className="mb-14 text-center">
+
+          <div className="mb-5 flex items-center justify-center gap-4">
+            <span className="h-0.5 w-10 bg-[#b88635]" />
+
+            <span className="text-xs font-semibold tracking-[4px] text-[#a87516]">
+              About
+            </span>
+
+            <span className="h-0.5 w-10 bg-[#b88635]" />
+          </div>
+
+          <h2 className="font-serif text-7xl font-medium ">
+            What Makes  <span className="text-[#b88635]"> Luxury Star</span> Unique
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77727f] md:text-lg">
+            Luxury Star belives that every stay is the foundation of memorable journey, of felling comfort, Connection and a place of truly belong
+          </p>
+
+        </div>
+
 
         <div className='w-[90%] m-auto px-8 py-4  flex gap-8  justify-between items-center text-left'>
           <div className='w-[50%] h-full'>
