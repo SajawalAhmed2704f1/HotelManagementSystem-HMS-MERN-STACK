@@ -80,13 +80,13 @@ export const DiningExperience = () => {
           <div className="relative z-10">
 
             <div className="mb-6 flex items-center gap-4">
-              <span className="h-[2px] w-12 bg-[#b88635]" />
+              <span className="h-0.5 w-12 bg-[#b88635]" />
 
               <span className="text-xs font-semibold tracking-[4px] text-[#a87516]">
                 DINING EXPERIENCE
               </span>
 
-              <span className="h-[2px] w-12 bg-[#b88635]" />
+              <span className="h-0.5 w-12 bg-[#b88635]" />
             </div>
 
             <h2 className="max-w-xl font-serif text-4xl font-medium leading-tight text-[#171717] md:text-5xl lg:text-6xl">
@@ -121,7 +121,7 @@ export const DiningExperience = () => {
 
             <div className="absolute -right-5 -top-5 h-full w-full rounded-[40%_10%_10%_10%] border border-[#b88635]/40" />
 
-            <div className="relative h-[350px] overflow-hidden rounded-[40%_10%_10%_10%] md:h-[480px]">
+            <div className="relative h-87.5 overflow-hidden rounded-[40%_10%_10%_10%] md:h-120">
 
               <img
                 src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85"
