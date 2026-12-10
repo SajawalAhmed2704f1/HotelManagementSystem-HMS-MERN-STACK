@@ -6,6 +6,8 @@ import { Location } from '../ui/Location'
 import { Facilities } from '../ui/Facilities'
 import { DiningExperience } from '../ui/DiningExperience'
 import { GuestReviews } from '../ui/GuestReviews'
+import { NewsletterCTA } from '../ui/NewsletterCTA'
+import { Footer } from '../ui/Footer'
 export const Home = () => {
   return (
     <>
@@ -16,6 +18,8 @@ export const Home = () => {
       <Facilities />
       <DiningExperience />
       <GuestReviews />
+      <NewsletterCTA />
+      <Footer />
     </>
   )
 }

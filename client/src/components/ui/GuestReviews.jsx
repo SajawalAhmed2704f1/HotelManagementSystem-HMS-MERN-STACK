@@ -17,7 +17,7 @@ const reviews = [
     location: "Karachi, Pakistan",
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-    rating: 5,
+    rating: 4,
     review:
       "LuxuryStay exceeded all expectations. The service, ambiance and comfort were top-notch. Highly recommended!",
     verified: true,
@@ -29,6 +29,7 @@ const reviews = [
     image:
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
     rating: 5,
+    verified: true,
     review:
       "A perfect place for relaxation. The pool, restaurant and room quality were excellent. Will definitely visit again.",
   },
