@@ -17,14 +17,14 @@ export const Navbar = () => {
 
                     <a href="" className='px-8 text-center content-center border border-amber-200 text-amber-200 bg-amber-200/5
                  backdrop-blur-[5px] rounded-full'>Rooms & Suites</a>
-                    <a href="" className='px-8 text-center content-center border border-amber-200 text-amber-200 bg-amber-200/5
+                    <a href="/dining" className='px-8 text-center content-center border border-amber-200 text-amber-200 bg-amber-200/5
                  backdrop-blur-[5px] rounded-full' >Dining</a>
-                    <a href="" className='px-8 text-center content-center border border-amber-200 text-amber-200 bg-amber-200/5
+                    <a href="/offer" className='px-8 text-center content-center border border-amber-200 text-amber-200 bg-amber-200/5
                  backdrop-blur-[5px] rounded-full'>Offers</a>
                 </div>
 
                 {/* Logo Image */}
-                {/* <div className='w-80 bg-red-400'> </div> */}
+                <div className='w-80 bg-red-400'> </div>
 
                 {/* customer + Login */}
                 <div className='w-120 flex items-center border py-2 px-2 border-amber-200/20 text-amber-200 bg-amber-200/5 rounded-full'>

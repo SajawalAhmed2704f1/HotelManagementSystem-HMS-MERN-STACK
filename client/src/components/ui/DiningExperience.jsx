@@ -1,4 +1,4 @@
-import React from 'react'
+import { Link } from "react-router-dom";
 
 const diningFeatures = [
   {
@@ -104,8 +104,8 @@ export const DiningExperience = () => {
               experience.
             </p>
 
-            <a
-              href="/dining"
+            <Link
+              to="/dining"
               className="group mt-8 inline-flex items-center gap-8 rounded-full bg-[#b88635] px-8 py-4 text-sm font-medium text-white shadow-md transition-all duration-300 hover:bg-[#171717]"
             >
               Explore Dining
@@ -113,7 +113,7 @@ export const DiningExperience = () => {
               <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
                 →
               </span>
-            </a>
+            </Link>
 
           </div>
 
