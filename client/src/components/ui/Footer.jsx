@@ -1,9 +1,10 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
 import logo from '../../assets/images/logo.jpg'
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Rooms & Suites", href: "/rooms" },
   { name: "Dining", href: "/dining" },
+  { name: "Offers", href: "/offers" },
   { name: "Facilities", href: "/facilities" },
   { name: "Locations", href: "/locations" },
   { name: "About Us", href: "/about" },
@@ -42,7 +43,7 @@ export const Footer = () => {
       />
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080d16]/95 via-[#080d16]/90 to-[#080d16]" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#080d16]/95 via-[#080d16]/90 to-[#080d16]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-10 lg:px-16">
 
@@ -53,9 +54,9 @@ export const Footer = () => {
           <div>
 
             {/* Logo */}
-            <a href="/" className="inline-block">
+            <Link to="/" className="inline-block">
               <img src={logo} alt="" className='w-50' />
-            </a>
+            </Link>
 
             {/* Description */}
             <p className="mt-7 max-w-xs text-sm leading-7 text-white/65">
@@ -87,20 +88,20 @@ export const Footer = () => {
               Quick Links
             </h3>
 
-            <div className="mt-4 h-[3px] w-20 bg-[#d6a64c]" />
+            <div className="mt-4 h-0.75 w-20 bg-[#d6a64c]" />
 
             <ul className="mt-7 space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="group flex items-center gap-3 text-sm text-white/75 transition-colors hover:text-[#d6a64c]"
                   >
                     <span className="text-lg text-[#d6a64c] transition-transform group-hover:translate-x-1">
                       ›
                     </span>
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -112,20 +113,20 @@ export const Footer = () => {
               Guest Support
             </h3>
 
-            <div className="mt-4 h-[3px] w-20 bg-[#d6a64c]" />
+            <div className="mt-4 h-0.75 w-20 bg-[#d6a64c]" />
 
             <ul className="mt-7 space-y-4">
               {supportLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="group flex items-center gap-3 text-sm text-white/75 transition-colors hover:text-[#d6a64c]"
                   >
                     <span className="text-lg text-[#d6a64c] transition-transform group-hover:translate-x-1">
                       ›
                     </span>
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -137,7 +138,7 @@ export const Footer = () => {
               Contact Us
             </h3>
 
-            <div className="mt-4 h-[3px] w-20 bg-[#d6a64c]" />
+            <div className="mt-4 h-0.75 w-20 bg-[#d6a64c]" />
 
             {/* Contact Details */}
             <div className="mt-7 space-y-5">
@@ -234,7 +235,7 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Gold Accent */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#8b5e20] via-[#e5b45b] to-[#8b5e20]" />
+      <div className="h-1 w-full bg-linear-to-r from-[#8b5e20] via-[#e5b45b] to-[#8b5e20]" />
 
     </footer>
     </>
