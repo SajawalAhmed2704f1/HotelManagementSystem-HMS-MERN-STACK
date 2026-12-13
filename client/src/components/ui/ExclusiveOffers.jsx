@@ -144,20 +144,24 @@ export const ExclusiveOffers = ({ onBookOffer }) => {
       </svg>
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        {/* Centered Heading with Flanking Gold Lines */}
-        <div className="mb-12 text-center">
-          <div className="flex items-center justify-center gap-4 sm:gap-6">
-            <span className="hidden h-[1.5px] w-16 bg-[#c99a46]/70 sm:block md:w-28" />
-            <h2 className="font-serif text-3xl font-medium text-[#171717] sm:text-4xl md:text-5xl">
-              Our{" "}
-              <span className="text-[#b88635]">
-                Exclusive <span className="italic">Offers</span>
-              </span>
-            </h2>
-            <span className="hidden h-[1.5px] w-16 bg-[#c99a46]/70 sm:block md:w-28" />
+        {/* Centered Heading with Eyebrow */}
+        <div className="mb-14 text-center">
+          <div className="mb-5 flex items-center justify-center gap-4">
+            <span className="h-0.5 w-10 bg-[#b88635]" />
+            <span className="text-xs font-semibold uppercase tracking-[4px] text-[#a87516]">
+              SPECIAL DEALS
+            </span>
+            <span className="h-0.5 w-10 bg-[#b88635]" />
           </div>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#6e6974] md:text-base">
+          <h2 className="font-serif text-4xl font-medium text-[#171717] sm:text-5xl md:text-6xl">
+            Our{" "}
+            <span className="text-[#b88635]">
+              Exclusive <span className="italic">Offers</span>
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77727f] md:text-lg">
             Limited time deals for an extraordinary experience.
           </p>
         </div>
@@ -167,7 +171,7 @@ export const ExclusiveOffers = ({ onBookOffer }) => {
           {exclusiveOffers.map((offer) => (
             <article
               key={offer.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#efe2cc] bg-white p-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d6a64c]/60 hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-[#b88635]/15 bg-white p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl"
             >
               {/* Offer Image with Discount Badge */}
               <div className="relative h-52 w-full overflow-hidden rounded-xl">

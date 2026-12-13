@@ -1,4 +1,3 @@
-import React from 'react'
 const facilities = [
   {
     icon: "🛏️",
@@ -44,7 +43,7 @@ const facilities = [
 export const Facilities = () => {
   return (
     <>
-    <section className="overflow-hidden bg-[#faf7f2] px-5 py-20 md:px-10 lg:px-16">
+    <section id="facilities" className="overflow-hidden bg-[#faf7f2] px-5 py-20 md:px-10 lg:px-16">
 
       <div className="mx-auto max-w-7xl">
 
@@ -61,12 +60,12 @@ export const Facilities = () => {
             <span className="h-0.5 w-10 bg-[#b88635]" />
           </div>
 
-          <h2 className="font-serif text-7xl font-medium ">
-            World-Class  <span className="text-[#b88635]"> Amenities</span> 
+          <h2 className="font-serif text-4xl font-medium text-[#171717] sm:text-5xl md:text-6xl lg:text-7xl">
+            World-Class <span className="text-[#b88635]">Amenities</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77727f] md:text-lg">
-            Luxury Star belives that every stay is the foundation of memorable journey, of felling comfort, Connection and a place of truly belong
+            Luxury Star believes that every stay is the foundation of a memorable journey, of feeling comfort, connection, and a place to truly belong.
           </p>
 
         </div>
@@ -81,6 +80,7 @@ export const Facilities = () => {
 
               {facilities.map((facility, index) => (
                 <div
+                  key={index}
                   className="group rounded-2xl border border-[#b88635]/10 bg-white/80 px-3 py-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/40 hover:shadow-xl md:rounded-3xl md:px-4"
                 >
 

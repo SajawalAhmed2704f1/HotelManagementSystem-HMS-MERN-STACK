@@ -68,8 +68,8 @@ export const SpecialExperience = ({ onReserveClick }) => {
 
   return (
     <>
-      <section className="bg-[#faf7f2] px-5 py-6 md:px-10 lg:px-16">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#eadbc2] bg-[#f9f1e4] shadow-[0_14px_40px_rgba(0,0,0,0.06)]">
+      <section className="bg-white px-5 py-16 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#b88635]/20 bg-[#faf7f2] shadow-[0_14px_40px_rgba(0,0,0,0.06)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Video / Image Showcase */}
             <div className="relative min-h-[290px] overflow-hidden lg:col-span-5 lg:min-h-[370px]">
@@ -89,7 +89,7 @@ export const SpecialExperience = ({ onReserveClick }) => {
               >
                 <path
                   d="M0 0 C 58 115, 58 285, 0 400 L80 400 L80 0 Z"
-                  fill="#f9f1e4"
+                  fill="#faf7f2"
                 />
                 <path
                   d="M0 0 C 58 115, 58 285, 0 400"
@@ -189,7 +189,7 @@ export const SpecialExperience = ({ onReserveClick }) => {
       {/* Dining Experience Showcase Modal */}
       {isVideoOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-black/80 px-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Dining Experience Showcase"

@@ -30,12 +30,12 @@ export const TableReservationModal = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Reserve a Table"
     >
-      <div className="relative w-full max-w-lg rounded-3xl border border-[#d6a64c]/40 bg-[#faf7f2] p-7 text-[#171717] shadow-2xl md:p-9">
+      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#d6a64c]/40 bg-[#faf7f2] p-6 text-[#171717] shadow-2xl sm:p-7 md:p-9">
         <button
           type="button"
           onClick={handleResetAndClose}

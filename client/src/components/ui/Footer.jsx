@@ -31,7 +31,7 @@ const socialLinks = [
 export const Footer = () => {
   return (
     <>
-         <footer className="relative overflow-hidden bg-[#080d16] text-white">
+         <footer id="footer" className="relative overflow-hidden bg-[#080d16] text-white">
 
       {/* Background Image */}
       <div
@@ -54,8 +54,8 @@ export const Footer = () => {
           <div>
 
             {/* Logo */}
-            <Link to="/" className="inline-block">
-              <img src={logo} alt="" className='w-50' />
+            <Link to="/" className="inline-block overflow-hidden rounded-2xl border border-[#d6a64c]/30">
+              <img src={logo} alt="Luxury Star Hotel" className='w-48' />
             </Link>
 
             {/* Description */}

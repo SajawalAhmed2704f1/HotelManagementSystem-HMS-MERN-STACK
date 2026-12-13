@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const benefits = [
   {
@@ -36,7 +36,7 @@ export const NewsletterCTA = () => {
 
   return (
     <>
-        <section className=" px-5 py-16 md:px-10 lg:px-16">
+        <section id="newsletter" className="bg-white px-5 py-16 md:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl">
 
         {/* Newsletter Banner */}
@@ -50,7 +50,7 @@ export const NewsletterCTA = () => {
           />
 
           {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-[#101729]/80" />
+          <div className="absolute inset-0 bg-[#080d16]/80" />
 
           {/* Content */}
           <div className="relative z-10 mx-auto max-w-4xl">
@@ -77,7 +77,7 @@ export const NewsletterCTA = () => {
             {/* Email Form */}
             <form
               onSubmit={handleSubmit}
-              className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-full bg-white p-2 sm:flex-row sm:items-center"
+              className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-3xl bg-white p-2 sm:flex-row sm:items-center sm:rounded-full"
             >
 
               {/* Email Icon */}
