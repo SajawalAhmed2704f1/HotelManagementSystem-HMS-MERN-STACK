@@ -12,6 +12,12 @@ import { AdminStaffPage } from "../components/pages/admin/AdminStaffPage";
 import { AdminDiningPage } from "../components/pages/admin/AdminDiningPage";
 import { AdminBillingPage } from "../components/pages/admin/AdminBillingPage";
 import { HmsProvider } from "../features/admin/HmsContext";
+import { FAQs } from "../components/pages/FAQs";
+import { BookingHelp } from "../components/pages/BookingHelp";
+import { CancellationPolicy } from "../components/pages/CancellationPolicy";
+import { PrivacyPolicy} from "../components/pages/PrivacyPolicy";
+import { Terms } from "../components/pages/Terms";
+import { HelpCenter } from "../components/pages/HelpCenter";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -39,7 +45,13 @@ export const AppRoutes = () => {
         <Route path="/rooms-suites" element={<Navigate to="/rooms" replace />} />
         <Route path="/dining" element={<Dining />} />
         <Route path="/offers" element={<Offer />} />
+        <Route path="/faqs" element={<FAQs />} />
+        <Route path="/Cancellation-Policy" element={<CancellationPolicy />} />
+        <Route path="/Privacy-Policy" element={<PrivacyPolicy />} />
         <Route path="/offer" element={<Navigate to="/offers" replace />} />
+        <Route path="/booking-help" element = {<BookingHelp />} />
+        <Route path="/terms" element = {<Terms />} />
+        <Route path="/help" element = {<HelpCenter />} />
 
         <Route path="/admin" element={<AdminRoutesShell />}>
           <Route index element={<AdminDashboardPage />} />
