@@ -149,7 +149,7 @@ export const GuestReviews = () => {
                 </div>
 
                 {/* Review Text */}
-                <p className="min-h-[120px] text-base leading-7 text-[#55515f]">
+                <p className="min-h-30 text-base leading-7 text-[#55515f]">
                   {review.review}
                 </p>
 

@@ -5,8 +5,8 @@ export const Hero = () => {
     <>
       <div className='w-full  bg-[url("./assets/images/hero-bg.png")] bg-cover relative text-center pt-50 py-40'>
         <div className='w-full h-full bg-black/65 absolute top-0 left-0'></div>
-        <h1 className='m-auto text-6xl mb-8 text-white relative font-medium w-300 leading-22'>
-          <span className='text-9xl font-semibold' >Experience Luxury</span>      Beyond Expectations
+        <h1 className='m-auto text-6xl mb-8 font-serif text-white relative font-medium w-300 leading-22'>
+          <span className='text-9xl  font-serif text-[#d6a64c]' >Experience Luxury</span>      Beyond Expectations
         </h1>
         <p className='text-[28px] w-275 m-auto text-gray-200 relative font-extralight mb-25'>Discover exceptional comfort, premium hospitality, and unforgettable stays at Luxury Star Hotel</p>
 
