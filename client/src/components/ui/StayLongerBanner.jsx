@@ -7,9 +7,9 @@ export const StayLongerBanner = ({ onBookOffer }) => {
   };
 
   return (
-    <section className="bg-[#faf7f2] px-5 pb-16 pt-2 md:px-10 lg:px-16">
+    <section className="bg-white px-5 py-16 md:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-2xl border border-[#c99a46]/40 bg-[#0b0f18] px-6 py-8 shadow-[0_14px_35px_rgba(0,0,0,0.16)] md:px-12 md:py-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#d6a64c]/40 bg-[#080d16] px-6 py-8 shadow-[0_14px_35px_rgba(0,0,0,0.16)] md:px-12 md:py-10">
           {/* Background Resort Twilight Pool Image */}
           <img
             src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=85"

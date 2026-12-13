@@ -1,6 +1,6 @@
 export const OffersHero = () => {
   return (
-    <section className="relative overflow-hidden bg-[#0a0e17] pt-36 pb-32 text-white md:pt-44 md:pb-40">
+    <section className="relative overflow-hidden bg-[#080d16] pt-36 pb-32 text-white md:pt-44 md:pb-40">
       {/* Background Luxury Suite Image */}
       <img
         src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1920&q=85"
@@ -17,18 +17,18 @@ export const OffersHero = () => {
         <div className="max-w-xl">
           {/* Eyebrow */}
           <div className="mb-5 flex items-center gap-4">
-            <span className="h-[1.5px] w-10 bg-[#d6a64c]" />
-            <span className="text-xs font-semibold tracking-[4px] text-[#e5b45b]">
+            <span className="h-0.5 w-10 bg-[#d6a64c]" />
+            <span className="text-xs font-semibold uppercase tracking-[4px] text-[#e5b45b]">
               SPECIAL OFFERS
             </span>
-            <span className="h-[1.5px] w-10 bg-[#d6a64c]" />
+            <span className="h-0.5 w-10 bg-[#d6a64c]" />
           </div>
 
           {/* Heading */}
-          <h1 className="font-serif text-4xl font-medium leading-[1.15] text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-serif text-4xl font-medium leading-[1.15] text-white sm:text-5xl md:text-6xl lg:text-7xl">
             Unforgettable Stays
             <br />
-            at Exclusive Prices
+            <span className="text-[#d6a64c]">at Exclusive Prices</span>
           </h1>
 
           {/* Subtitle */}

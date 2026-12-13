@@ -69,7 +69,7 @@ const DiningIcon = ({ type }) => {
 export const DiningExperience = () => {
   return (
     <>
-    <section className="relative overflow-hidden px-5 py-20 md:px-10 lg:px-16">
+    <section className="relative overflow-hidden bg-white px-5 py-20 md:px-10 lg:px-16">
 
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#ead8bd]/30 blur-3xl" />
 

@@ -79,10 +79,10 @@ export const DiningHighlights = () => {
               className="flex items-center justify-center gap-4 px-4 py-3 sm:py-4 lg:py-2"
             >
               <HighlightIcon id={item.id} />
-              <div className="font-serif text-sm font-medium leading-snug text-[#1f1b16] md:text-base">
-                <p>{item.line1}</p>
-                {item.line2 && <p>{item.line2}</p>}
-              </div>
+              <h3 className="font-serif text-sm font-medium leading-snug text-[#171717] md:text-base">
+                <span className="block">{item.line1}</span>
+                {item.line2 && <span className="block">{item.line2}</span>}
+              </h3>
             </div>
           ))}
         </div>

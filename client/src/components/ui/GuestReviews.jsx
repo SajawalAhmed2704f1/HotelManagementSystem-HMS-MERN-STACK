@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 const reviews = [
   {
@@ -81,7 +81,7 @@ export const GuestReviews = () => {
 
   return (
     <>
-        <section className="relative overflow-hidden bg-[#faf6ef] px-5 py-20 md:px-10 lg:px-16">
+        <section className="relative overflow-hidden bg-[#faf7f2] px-5 py-20 md:px-10 lg:px-16">
 
       {/* Background Decoration */}
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#ead8bd]/30 blur-3xl" />
@@ -101,8 +101,8 @@ export const GuestReviews = () => {
             <span className="h-0.5 w-10 bg-[#b88635]" />
           </div>
 
-          <h2 className="font-serif text-7xl font-medium ">
-            What Our Guests  <span className="text-[#b88635]"> Say</span> 
+          <h2 className="font-serif text-4xl font-medium text-[#171717] sm:text-5xl md:text-6xl lg:text-7xl">
+            What Our Guests <span className="text-[#b88635]">Say</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77727f] md:text-lg">
@@ -149,7 +149,7 @@ export const GuestReviews = () => {
                 </div>
 
                 {/* Review Text */}
-                <p className="min-h-[120px] text-base leading-7 text-[#55515f]">
+                <p className="min-h-30 text-base leading-7 text-[#55515f]">
                   {review.review}
                 </p>
 

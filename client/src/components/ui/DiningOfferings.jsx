@@ -163,20 +163,20 @@ export const DiningOfferings = () => {
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="mb-14 text-center">
-          <div className="mb-4 flex items-center justify-center gap-4">
-            <span className="h-[1.5px] w-10 bg-[#b88635]" />
-            <span className="text-xs font-semibold tracking-[4px] text-[#a87516]">
+          <div className="mb-5 flex items-center justify-center gap-4">
+            <span className="h-0.5 w-10 bg-[#b88635]" />
+            <span className="text-xs font-semibold uppercase tracking-[4px] text-[#a87516]">
               OUR DINING
             </span>
-            <span className="h-[1.5px] w-10 bg-[#b88635]" />
+            <span className="h-0.5 w-10 bg-[#b88635]" />
           </div>
 
-          <h2 className="font-serif text-3xl font-medium text-[#171717] sm:text-4xl md:text-5xl">
+          <h2 className="font-serif text-4xl font-medium text-[#171717] sm:text-5xl md:text-6xl">
             Our Dining{" "}
             <span className="text-[#b88635]">Offerings</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#77727f] md:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77727f] md:text-lg">
             From fine dining to casual bites, enjoy a variety of culinary
             delights.
           </p>
@@ -187,7 +187,7 @@ export const DiningOfferings = () => {
           {offerings.map((item) => (
             <article
               key={item.id}
-              className="group overflow-hidden rounded-2xl border border-[#efe3cf] bg-[#fbf6ee] shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:border-[#d6a64c]/60 hover:shadow-xl"
+              className="group overflow-hidden rounded-3xl border border-[#b88635]/15 bg-white shadow-[0_10px_35px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl"
             >
               {/* Card Image */}
               <div className="h-48 w-full overflow-hidden">
