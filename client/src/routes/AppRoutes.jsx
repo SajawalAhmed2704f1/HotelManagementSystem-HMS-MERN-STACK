@@ -18,6 +18,9 @@ import { CancellationPolicy } from "../components/pages/CancellationPolicy";
 import { PrivacyPolicy} from "../components/pages/PrivacyPolicy";
 import { Terms } from "../components/pages/Terms";
 import { HelpCenter } from "../components/pages/HelpCenter";
+import { AboutPage } from "../components/pages/AboutPage";
+import { ContactPage } from "../components/pages/ContactPage";
+import { FeedbackPage } from "../components/pages/FeedbackPage";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -45,8 +48,13 @@ export const AppRoutes = () => {
         <Route path="/rooms-suites" element={<Navigate to="/rooms" replace />} />
         <Route path="/dining" element={<Dining />} />
         <Route path="/offers" element={<Offer />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
         <Route path="/faqs" element={<FAQs />} />
+        <Route path="/cancellation-policy" element={<CancellationPolicy />} />
         <Route path="/Cancellation-Policy" element={<CancellationPolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/Privacy-Policy" element={<PrivacyPolicy />} />
         <Route path="/offer" element={<Navigate to="/offers" replace />} />
         <Route path="/booking-help" element = {<BookingHelp />} />

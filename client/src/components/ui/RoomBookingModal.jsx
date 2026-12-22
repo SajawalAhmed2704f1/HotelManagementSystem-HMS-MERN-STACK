@@ -4,9 +4,9 @@ export const RoomBookingModal = ({ room, onClose }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    checkIn: "",
-    checkOut: "",
-    guests: room?.guests || "2 Guests",
+    checkIn: room?.prefillCheckIn || "",
+    checkOut: room?.prefillCheckOut || "",
+    guests: room?.prefillGuests || room?.guests || "2 Guests",
     roomType: room?.title || "Deluxe King Room",
   });
   const [submitted, setSubmitted] = useState(false);

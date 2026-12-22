@@ -1,8 +1,13 @@
+import hotelKarachi from "../../assets/images/hotelKarachi.jpg";
+import hotelSingapore from "../../assets/images/hotelSingapor.jpg";
+import hotelUAE from "../../assets/images/hotelUAE.jpg";
+import hotelIstanbul from "../../assets/images/hotelIstanbul.webp";
+
 const locations = [
-  { city: "Karachi", count: "6 Hotels" },
-  { city: "Lahore", count: "4 Hotels" },
-  { city: "Islamabad", count: "3 Hotels" },
-  { city: "Murree", count: "2 Hotels" },
+  { city: "Karachi", count: "6 Hotels", image: hotelKarachi },
+  { city: "Singapor", count: "4 Hotels", image: hotelSingapore },
+  { city: "UAE (Dubai)", count: "3 Hotels", image: hotelUAE },
+  { city: "Istanbul", count: "2 Hotels", image: hotelIstanbul },
 ];
 
 export const Location = () => {
@@ -34,8 +39,9 @@ export const Location = () => {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {locations.map((item) => (
             <div
-              key={item.city}
-              className='group flex h-96 items-end justify-center overflow-hidden rounded-3xl border border-[#b88635]/15 bg-[url("./assets/images/card.jpg")] bg-cover bg-center shadow-[0_10px_35px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl'
+            key= {item.city}
+              style={{ backgroundImage: `url(${item.image})` }}
+              className='group flex h-96 items-end justify-center overflow-hidden rounded-3xl border border-[#b88635]/15  bg-cover bg-center shadow-[0_10px_35px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl'
             >
               <div className="flex h-32 w-full items-center justify-between bg-[#080d16]/55 px-7 text-left text-white backdrop-blur-[3px]">
                 <div>
@@ -43,7 +49,7 @@ export const Location = () => {
                     {item.city}
                   </h3>
                   <p className="flex items-center gap-1.5 text-sm font-light text-white/85">
-                    <span className="text-[#d6a64c]">⌖</span> {item.count}
+                    {item.count}
                   </p>
                 </div>
 

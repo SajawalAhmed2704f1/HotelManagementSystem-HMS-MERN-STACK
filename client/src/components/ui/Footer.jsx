@@ -18,6 +18,7 @@ const supportLinks = [
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms & Conditions", href: "/terms" },
   { name: "Help Center", href: "/help" },
+  { name: "Feedback", href: "/feedback" },
 ];
 
 const socialLinks = [
