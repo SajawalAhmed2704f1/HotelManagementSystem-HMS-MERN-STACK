@@ -14,10 +14,11 @@ const quickLinks = [
 const supportLinks = [
   { name: "FAQs", href: "/faqs" },
   { name: "Booking Help", href: "/booking-help" },
-  { name: "Cancellation Policy", href: "/cancellation-policy" },
+  { name: "Cancellation Policy", href: "/Cancellation-Policy" },
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms & Conditions", href: "/terms" },
   { name: "Help Center", href: "/help" },
+  { name: "Feedback", href: "/feedback" },
 ];
 
 const socialLinks = [

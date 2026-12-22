@@ -16,11 +16,12 @@ const hamburgerItems = [
   { label: "Home", to: "/" },
   { label: "Locations", hash: "#locations" },
   { label: "Rooms & Suites", to: "/rooms" },
-  { label: "About Us", hash: "#about" },
+  { label: "About Us", to: "/about" },
   { label: "Dining", to: "/dining" },
   { label: "Offers", to: "/offers" },
   { label: "Admin Dashboard", to: "/admin" },
-  { label: "Contact", hash: "#footer" },
+  { label: "Feedback", to: "/feedback" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export const Navbar = () => {
@@ -74,7 +75,7 @@ export const Navbar = () => {
     <>
       <header
         ref={navRef}
-        className="fixed left-0 top-0 z-50 w-full border-b border-[#d6a64c]/20 bg-[#080d16]/75 backdrop-blur-xl"
+        className="fixed left-0 top-0 z-50 w-full border-b border-[#d6a64c]/20 bg-[#080d16]/75 backdrop-blur-[5px]"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 md:px-10 lg:px-12">
           {/* Left: Hamburger Menu + Main Nav Pills */}
@@ -94,18 +95,7 @@ export const Navbar = () => {
                 aria-expanded={menuOpen}
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d6a64c]/45 bg-[#101729]/80 text-[#d6a64c] transition-all duration-300 hover:bg-[#d6a64c] hover:text-[#080d16] sm:h-11 sm:w-11"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                  aria-hidden="true"
-                >
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <i className="fa-solid fa-bars"></i>
               </button>
 
               <div
