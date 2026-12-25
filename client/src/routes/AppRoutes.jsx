@@ -7,10 +7,12 @@ import { Rooms } from "../components/pages/Rooms";
 import { AdminDashboardPage } from "../components/pages/admin/AdminDashboardPage";
 import { AdminRoomsPage } from "../components/pages/admin/AdminRoomsPage";
 import { AdminBookingsPage } from "../components/pages/admin/AdminBookingsPage";
-import { AdminGuestsPage } from "../components/pages/admin/AdminGuestsPage";
 import { AdminStaffPage } from "../components/pages/admin/AdminStaffPage";
 import { AdminDiningPage } from "../components/pages/admin/AdminDiningPage";
 import { AdminBillingPage } from "../components/pages/admin/AdminBillingPage";
+import { ReceptionistDashboardPage } from "../components/pages/receptionist/ReceptionistDashboardPage";
+import { HousekeepingDashboardPage } from "../components/pages/operations/HousekeepingDashboardPage";
+import { LaundryDashboardPage } from "../components/pages/operations/LaundryDashboardPage";
 import { HmsProvider } from "../features/admin/HmsContext";
 import { FAQs } from "../components/pages/FAQs";
 import { BookingHelp } from "../components/pages/BookingHelp";
@@ -32,15 +34,11 @@ const ScrollToTop = () => {
   return null;
 };
 
-const AdminRoutesShell = () => (
-  <HmsProvider>
-    <Outlet />
-  </HmsProvider>
-);
+const AdminRoutesShell = () => <Outlet />;
 
 export const AppRoutes = () => {
   return (
-    <>
+    <HmsProvider>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -65,14 +63,18 @@ export const AppRoutes = () => {
           <Route index element={<AdminDashboardPage />} />
           <Route path="rooms" element={<AdminRoomsPage />} />
           <Route path="bookings" element={<AdminBookingsPage />} />
-          <Route path="guests" element={<AdminGuestsPage />} />
+          <Route path="guests" element={<Navigate to="/admin" replace />} />
           <Route path="staff" element={<AdminStaffPage />} />
           <Route path="dining" element={<AdminDiningPage />} />
           <Route path="billing" element={<AdminBillingPage />} />
         </Route>
 
+        <Route path="/receptionist" element={<ReceptionistDashboardPage />} />
+        <Route path="/housekeeping" element={<HousekeepingDashboardPage />} />
+        <Route path="/laundry" element={<LaundryDashboardPage />} />
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </>
+    </HmsProvider>
   );
 };

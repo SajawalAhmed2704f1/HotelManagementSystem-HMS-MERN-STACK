@@ -7,7 +7,6 @@ const adminNavItems = [
   { label: "Dashboard", to: "/admin", icon: "overview", end: true },
   { label: "Rooms & Suites", to: "/admin/rooms", icon: "rooms" },
   { label: "Bookings", to: "/admin/bookings", icon: "bookings" },
-  { label: "Guests", to: "/admin/guests", icon: "guests" },
   { label: "Dining Orders", to: "/admin/dining", icon: "dining" },
   { label: "Staff & Shifts", to: "/admin/staff", icon: "staff" },
   { label: "Billing & Invoices", to: "/admin/billing", icon: "billing" },
@@ -33,13 +32,6 @@ const NavIcon = ({ type }) => {
       <>
         <rect x="3" y="5" width="18" height="16" rx="2" />
         <path d="M16 3v4M8 3v4M3 10h18" />
-      </>
-    ),
-    guests: (
-      <>
-        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
       </>
     ),
     dining: (
@@ -128,6 +120,33 @@ const SidebarContent = ({ onClose }) => (
             <span>{item.label}</span>
           </NavLink>
         ))}
+      </nav>
+
+      <p className="mb-3 mt-6 px-2 text-[11px] font-semibold uppercase tracking-[3px] text-white/45">
+        Staff Portals
+      </p>
+      <nav className="space-y-1.5">
+        <Link
+          to="/receptionist"
+          onClick={onClose}
+          className="block rounded-xl px-4 py-2.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/5 hover:text-[#d6a64c]"
+        >
+          Receptionist Desk →
+        </Link>
+        <Link
+          to="/housekeeping"
+          onClick={onClose}
+          className="block rounded-xl px-4 py-2.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/5 hover:text-[#d6a64c]"
+        >
+          Housekeeping To-Do →
+        </Link>
+        <Link
+          to="/laundry"
+          onClick={onClose}
+          className="block rounded-xl px-4 py-2.5 text-xs font-medium text-white/75 transition-colors hover:bg-white/5 hover:text-[#d6a64c]"
+        >
+          Laundry To-Do →
+        </Link>
       </nav>
     </div>
 

@@ -17,7 +17,7 @@ const dutyStyles = {
 };
 
 export const AdminStaff = () => {
-  const { staff, addStaffMember, updateStaffStatus } = useHms();
+  const { staff, rooms, addStaffMember, updateStaffStatus } = useHms();
   const [deptFilter, setDeptFilter] = useState("All");
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState({
@@ -86,51 +86,67 @@ export const AdminStaff = () => {
                 <th className="pb-3 pr-4">Name &amp; Role</th>
                 <th className="pb-3 pr-4">Department</th>
                 <th className="pb-3 pr-4">Shift Schedule</th>
+                <th className="pb-3 pr-4">Assigned Tasks</th>
                 <th className="pb-3 pr-4">Status</th>
                 <th className="pb-3 text-right">Change Shift Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#f5ece0]">
-              {filteredStaff.map((member) => (
-                <tr key={member.id} className="hover:bg-[#faf7f2]/60">
-                  <td className="py-4 pr-4 font-semibold text-[#a87516]">
-                    {member.id}
-                  </td>
-                  <td className="py-4 pr-4">
-                    <p className="font-medium text-[#171717]">{member.name}</p>
-                    <p className="text-xs text-[#77727f]">{member.role}</p>
-                  </td>
-                  <td className="py-4 pr-4 text-[#5c5763]">
-                    {member.department}
-                  </td>
-                  <td className="py-4 pr-4 text-xs text-[#77727f]">
-                    <p>{member.shift}</p>
-                    <p>{member.phone}</p>
-                  </td>
-                  <td className="py-4 pr-4">
-                    <span
-                      className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${
-                        dutyStyles[member.status] || dutyStyles["Off Duty"]
-                      }`}
-                    >
-                      {member.status}
-                    </span>
-                  </td>
-                  <td className="py-4 text-right">
-                    <select
-                      value={member.status}
-                      onChange={(e) =>
-                        updateStaffStatus(member.id, e.target.value)
-                      }
-                      className="rounded-xl border border-[#e2d2b7] bg-[#faf7f2] px-3 py-1.5 text-xs font-medium text-[#171717] outline-none focus:border-[#b88635]"
-                    >
-                      <option>On Duty</option>
-                      <option>Break</option>
-                      <option>Off Duty</option>
-                    </select>
-                  </td>
-                </tr>
-              ))}
+              {filteredStaff.map((member) => {
+                const assignedCount = rooms.filter(
+                  (rm) =>
+                    rm.status === "Cleaning" &&
+                    rm.assignedCleanerId === member.id
+                ).length;
+                return (
+                  <tr key={member.id} className="hover:bg-[#faf7f2]/60">
+                    <td className="py-4 pr-4 font-semibold text-[#a87516]">
+                      {member.id}
+                    </td>
+                    <td className="py-4 pr-4">
+                      <p className="font-medium text-[#171717]">
+                        {member.name}
+                      </p>
+                      <p className="text-xs text-[#77727f]">{member.role}</p>
+                    </td>
+                    <td className="py-4 pr-4 text-[#5c5763]">
+                      {member.department}
+                    </td>
+                    <td className="py-4 pr-4 text-xs text-[#77727f]">
+                      <p>{member.shift}</p>
+                      <p>{member.phone}</p>
+                    </td>
+                    <td className="py-4 pr-4">
+                      <span className="inline-block rounded-full bg-[#faf7f2] px-3 py-1 text-xs font-semibold text-[#a87516] ring-1 ring-[#b88635]/20">
+                        {assignedCount}{" "}
+                        {assignedCount === 1 ? "Task" : "Tasks"}
+                      </span>
+                    </td>
+                    <td className="py-4 pr-4">
+                      <span
+                        className={`inline-block rounded-full border px-3 py-1 text-xs font-semibold ${
+                          dutyStyles[member.status] || dutyStyles["Off Duty"]
+                        }`}
+                      >
+                        {member.status}
+                      </span>
+                    </td>
+                    <td className="py-4 text-right">
+                      <select
+                        value={member.status}
+                        onChange={(e) =>
+                          updateStaffStatus(member.id, e.target.value)
+                        }
+                        className="rounded-xl border border-[#e2d2b7] bg-[#faf7f2] px-3 py-1.5 text-xs font-medium text-[#171717] outline-none focus:border-[#b88635]"
+                      >
+                        <option>On Duty</option>
+                        <option>Break</option>
+                        <option>Off Duty</option>
+                      </select>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

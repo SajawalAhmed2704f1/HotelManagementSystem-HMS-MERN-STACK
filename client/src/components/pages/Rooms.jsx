@@ -6,10 +6,12 @@ import { RoomsHighlights } from "../ui/RoomsHighlights";
 import { RoomsCollection } from "../ui/RoomsCollection";
 import { RoomAmenities } from "../ui/RoomAmenities";
 import { RoomsCTA } from "../ui/RoomsCTA";
+import { RoomDetailModal } from "../ui/RoomDetailModal";
 import { RoomBookingModal } from "../ui/RoomBookingModal";
 import { Footer } from "../ui/Footer";
 
 export const Rooms = () => {
+  const [detailRoom, setDetailRoom] = useState(null);
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -47,6 +49,7 @@ export const Rooms = () => {
           : `${initialGuests} Guests`
         : room.guests;
 
+    setDetailRoom(null);
     setSelectedRoom({
       ...room,
       prefillCheckIn: checkIn,
@@ -63,6 +66,7 @@ export const Rooms = () => {
       <RoomsCollection
         key={`${initialDestination}-${initialGuests}-${checkIn}-${checkOut}`}
         onBookRoom={handleBookRoom}
+        onViewRoom={setDetailRoom}
         initialDestination={initialDestination}
         initialGuests={initialGuests}
         searchDates={{ checkIn, checkOut }}
@@ -73,6 +77,16 @@ export const Rooms = () => {
       />
       <RoomsCTA onReserveClick={() => handleBookRoom({ id: "custom" })} />
       <Footer />
+
+      {detailRoom && (
+        <RoomDetailModal
+          key={detailRoom.id}
+          room={detailRoom}
+          onClose={() => setDetailRoom(null)}
+          onBook={handleBookRoom}
+        />
+      )}
+
       {selectedRoom && (
         <RoomBookingModal
           key={`${selectedRoom.id}-${checkIn}-${checkOut}-${initialGuests}`}
