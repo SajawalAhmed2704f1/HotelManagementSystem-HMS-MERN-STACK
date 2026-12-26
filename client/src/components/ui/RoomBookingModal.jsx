@@ -1,32 +1,81 @@
 import { useState } from "react";
+import { roomsData } from "../../features/rooms/roomsData";
+import { useHms } from "../../features/admin/HmsContext";
 
 export const RoomBookingModal = ({ room, onClose }) => {
+  const { addBooking } = useHms();
+  const today = new Date().toISOString().split("T")[0];
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     checkIn: room?.prefillCheckIn || "",
     checkOut: room?.prefillCheckOut || "",
     guests: room?.prefillGuests || room?.guests || "2 Guests",
-    roomType: room?.title || "Deluxe King Room",
+    roomId: room?.id && room.id !== "custom" ? room.id : roomsData[0].id,
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
 
   if (!room) return null;
 
-  const activeRoomTitle = room.title || formData.roomType;
+  const isLockedRoom = Boolean(room.title);
+  const selectedRoomObj = isLockedRoom
+    ? room
+    : roomsData.find((r) => r.id === formData.roomId) || roomsData[0];
+
+  const nightsCount = (() => {
+    if (!formData.checkIn || !formData.checkOut) return 1;
+    const start = new Date(formData.checkIn);
+    const end = new Date(formData.checkOut);
+    const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 0;
+  })();
+
+  const nightlyRate = selectedRoomObj.priceValue || 240;
+  const effectiveNights = nightsCount > 0 ? nightsCount : 1;
+  const subtotal = nightlyRate * effectiveNights;
+  const estimatedTax = Math.round(subtotal * 0.1);
+  const estimatedTotal = subtotal + estimatedTax;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setError("");
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+
+    if (formData.checkIn && formData.checkOut && nightsCount <= 0) {
+      setError("Check-out date must be at least 1 night after check-in date.");
+      return;
+    }
+
+    const numericGuests = Number.parseInt(formData.guests, 10) || 2;
+    const created = addBooking({
+      guestName: formData.name.trim(),
+      email: formData.email.trim(),
+      roomNumber: selectedRoomObj.roomNumber || "101",
+      roomName: selectedRoomObj.title,
+      checkIn: formData.checkIn,
+      checkOut: formData.checkOut,
+      guests: numericGuests,
+      total: subtotal,
+      status: "Confirmed",
+    });
+
+    setConfirmedBooking({
+      id: created?.id || "BK-CONFIRMED",
+      roomTitle: selectedRoomObj.title,
+      nights: effectiveNights,
+      totalWithTax: estimatedTotal,
+    });
   };
 
   const handleClose = () => {
-    setSubmitted(false);
+    setConfirmedBooking(null);
+    setError("");
     onClose();
   };
 
@@ -35,9 +84,13 @@ export const RoomBookingModal = ({ room, onClose }) => {
       className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label={`Reserve ${activeRoomTitle}`}
+      aria-label={`Reserve ${selectedRoomObj.title}`}
+      onClick={handleClose}
     >
-      <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#d6a64c]/40 bg-[#faf7f2] p-6 text-[#171717] shadow-2xl sm:p-7 md:p-9">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#d6a64c]/40 bg-[#faf7f2] p-6 text-[#171717] shadow-2xl sm:p-7 md:p-9"
+      >
         <button
           type="button"
           onClick={handleClose}
@@ -47,41 +100,57 @@ export const RoomBookingModal = ({ room, onClose }) => {
           ✕
         </button>
 
-        {submitted ? (
+        {confirmedBooking ? (
           <div className="py-6 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#b88635]/15 text-2xl text-[#b88635]">
               ✓
             </div>
-            <h3 className="font-serif text-2xl font-semibold">
-              Suite Reservation Received
+            <span className="inline-block rounded-full bg-[#b88635]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[2px] text-[#a87516]">
+              Booking ID: {confirmedBooking.id}
+            </span>
+            <h3 className="mt-3 font-serif text-2xl font-semibold">
+              Suite Reservation Confirmed
             </h3>
-            <p className="mt-2 text-sm text-[#77727f]">
-              Thank you, {formData.name || "Guest"}. Your booking request for{" "}
-              <strong className="text-[#171717]">{activeRoomTitle}</strong> (
-              {formData.guests}) from {formData.checkIn || "check-in"} to{" "}
-              {formData.checkOut || "check-out"} has been received.
+            <p className="mt-2 text-sm leading-6 text-[#77727f]">
+              Thank you, <strong className="text-[#171717]">{formData.name}</strong>.
+              Your reservation for{" "}
+              <strong className="text-[#171717]">
+                {confirmedBooking.roomTitle}
+              </strong>{" "}
+              ({confirmedBooking.nights}{" "}
+              {confirmedBooking.nights === 1 ? "Night" : "Nights"},{" "}
+              {formData.guests}) from {formData.checkIn} to {formData.checkOut}{" "}
+              is confirmed.
             </p>
+            <div className="mx-auto mt-4 max-w-xs rounded-2xl border border-[#b88635]/20 bg-white p-3.5 text-xs">
+              <div className="flex justify-between text-[#77727f]">
+                <span>Estimated Total (incl. tax)</span>
+                <strong className="text-sm text-[#b88635]">
+                  ${confirmedBooking.totalWithTax.toLocaleString()}
+                </strong>
+              </div>
+            </div>
             <button
               type="button"
               onClick={handleClose}
-              className="mt-6 rounded-full bg-gradient-to-r from-[#b88635] to-[#d6a64c] px-7 py-2.5 text-sm font-medium text-white shadow-md transition-all hover:brightness-110"
+              className="mt-6 rounded-full bg-gradient-to-r from-[#b88635] to-[#d6a64c] px-8 py-2.5 text-sm font-medium text-white shadow-md transition-all hover:brightness-110"
             >
               Done
             </button>
           </div>
         ) : (
           <>
-            <div className="mb-6 pr-8">
+            <div className="mb-5 pr-8">
               <span className="inline-block rounded-full bg-[#b88635]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[2px] text-[#a87516]">
-                {room.price ? `${room.price} / ${room.period}` : "LUXURY STAR SUITES"}
+                {selectedRoomObj.price} / {selectedRoomObj.period} •{" "}
+                {selectedRoomObj.destination}
               </span>
               <h3 className="mt-2 font-serif text-2xl font-semibold md:text-3xl">
-                {room.title || "Reserve Your Room"}
+                {isLockedRoom ? selectedRoomObj.title : "Reserve Your Suite"}
               </h3>
               <p className="mt-1 text-sm text-[#77727f]">
-                {room.size && room.view
-                  ? `${room.size} • ${room.bed} • ${room.view}`
-                  : "Complete your details below and our concierge will confirm your stay."}
+                {selectedRoomObj.size} • {selectedRoomObj.bed} •{" "}
+                {selectedRoomObj.view}
               </p>
             </div>
 
@@ -125,6 +194,7 @@ export const RoomBookingModal = ({ room, onClose }) => {
                   <input
                     type="date"
                     name="checkIn"
+                    min={today}
                     required
                     value={formData.checkIn}
                     onChange={handleChange}
@@ -138,6 +208,7 @@ export const RoomBookingModal = ({ room, onClose }) => {
                   <input
                     type="date"
                     name="checkOut"
+                    min={formData.checkIn || today}
                     required
                     value={formData.checkOut}
                     onChange={handleChange}
@@ -152,18 +223,17 @@ export const RoomBookingModal = ({ room, onClose }) => {
                     Suite Preference
                   </label>
                   <select
-                    name="roomType"
-                    value={room.title ? room.title : formData.roomType}
+                    name="roomId"
+                    value={selectedRoomObj.id}
                     onChange={handleChange}
-                    disabled={Boolean(room.title)}
+                    disabled={isLockedRoom}
                     className="w-full rounded-xl border border-[#e2d2b7] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#b88635] disabled:bg-[#f4eee4]"
                   >
-                    <option>Deluxe King Room</option>
-                    <option>Premier Twin Room</option>
-                    <option>Executive Ocean Suite</option>
-                    <option>Grand Heritage Suite</option>
-                    <option>Royal Presidential Suite</option>
-                    <option>Garden Pool Villa</option>
+                    {roomsData.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.title} ({r.price}/nt)
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div>
@@ -185,11 +255,40 @@ export const RoomBookingModal = ({ room, onClose }) => {
                 </div>
               </div>
 
+              {/* Live Price Breakdown */}
+              <div className="rounded-2xl border border-[#b88635]/20 bg-white p-4 text-xs">
+                <div className="flex justify-between text-[#5c5763]">
+                  <span>
+                    {selectedRoomObj.price} × {effectiveNights}{" "}
+                    {effectiveNights === 1 ? "night" : "nights"}
+                  </span>
+                  <span className="font-medium text-[#171717]">
+                    ${subtotal.toLocaleString()}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex justify-between text-[#5c5763]">
+                  <span>Hospitality Tax (10%)</span>
+                  <span className="font-medium text-[#171717]">
+                    ${estimatedTax.toLocaleString()}
+                  </span>
+                </div>
+                <div className="mt-2.5 flex justify-between border-t border-[#f0e5d3] pt-2.5 text-sm font-semibold text-[#171717]">
+                  <span>Total Stay Estimate</span>
+                  <span className="font-serif text-base text-[#b88635]">
+                    ${estimatedTotal.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+
+              {error && (
+                <p className="text-xs font-medium text-rose-600">{error}</p>
+              )}
+
               <button
                 type="submit"
                 className="mt-2 w-full rounded-full bg-gradient-to-r from-[#b88635] to-[#d6a64c] py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:brightness-110"
               >
-                Confirm Room Request →
+                Confirm &amp; Book Room →
               </button>
             </form>
           </>

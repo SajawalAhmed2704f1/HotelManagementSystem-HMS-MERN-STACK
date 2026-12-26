@@ -1,0 +1,235 @@
+import { useState } from "react";
+import { useHms } from "../../../features/admin/HmsContext";
+
+const taskStatuses = ["All", "Pending", "In Progress", "Completed"];
+
+const statusStyles = {
+  Pending: "bg-amber-50 text-[#a87516] border-[#d6a64c]/40",
+  "In Progress": "bg-sky-50 text-sky-700 border-sky-200",
+  Completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
+};
+
+const priorityStyles = {
+  Urgent: "bg-rose-50 text-rose-700 border-rose-200",
+  Standard: "bg-[#faf7f2] text-[#5c5763] border-[#b88635]/20",
+};
+
+export const HousekeepingTodoBoard = () => {
+  const { housekeepingTasks, staff, updateHousekeepingTaskStatus } = useHms();
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [workerFilter, setWorkerFilter] = useState("All");
+
+  const housekeepingWorkers = staff.filter(
+    (s) => s.department === "Housekeeping"
+  );
+
+  const visibleTasks = housekeepingTasks.filter((task) => {
+    const matchesStatus =
+      statusFilter === "All" || task.status === statusFilter;
+    const matchesWorker =
+      workerFilter === "All" || task.assignedToId === workerFilter;
+    return matchesStatus && matchesWorker;
+  });
+
+  const pendingCount = housekeepingTasks.filter(
+    (t) => t.status === "Pending"
+  ).length;
+  const inProgressCount = housekeepingTasks.filter(
+    (t) => t.status === "In Progress"
+  ).length;
+  const completedCount = housekeepingTasks.filter(
+    (t) => t.status === "Completed"
+  ).length;
+  const urgentCount = housekeepingTasks.filter(
+    (t) => t.priority === "Urgent" && t.status !== "Completed"
+  ).length;
+
+  return (
+    <div className="space-y-6">
+      {/* Summary KPIs */}
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <div className="rounded-3xl border border-[#b88635]/15 bg-white p-5 shadow-sm">
+          <span className="text-xs font-semibold uppercase tracking-[2px] text-[#a87516]">
+            PENDING TO-DO
+          </span>
+          <p className="mt-2 font-serif text-3xl font-semibold text-[#171717]">
+            {pendingCount}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#b88635]/15 bg-white p-5 shadow-sm">
+          <span className="text-xs font-semibold uppercase tracking-[2px] text-sky-700">
+            IN PROGRESS
+          </span>
+          <p className="mt-2 font-serif text-3xl font-semibold text-[#171717]">
+            {inProgressCount}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#b88635]/15 bg-white p-5 shadow-sm">
+          <span className="text-xs font-semibold uppercase tracking-[2px] text-emerald-700">
+            COMPLETED TODAY
+          </span>
+          <p className="mt-2 font-serif text-3xl font-semibold text-emerald-700">
+            {completedCount}
+          </p>
+        </div>
+
+        <div className="rounded-3xl border border-[#d6a64c]/30 bg-[#080d16] p-5 text-white shadow-sm">
+          <span className="text-xs font-semibold uppercase tracking-[2px] text-[#e5b45b]">
+            URGENT TASKS
+          </span>
+          <p className="mt-2 font-serif text-3xl font-semibold text-white">
+            {urgentCount}
+          </p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-col gap-4 rounded-3xl border border-[#b88635]/15 bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-2">
+          {taskStatuses.map((st) => (
+            <button
+              key={st}
+              type="button"
+              onClick={() => setStatusFilter(st)}
+              className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+                statusFilter === st
+                  ? "border-[#b88635] bg-gradient-to-r from-[#b88635] to-[#d6a64c] text-white shadow-sm"
+                  : "border-[#b88635]/20 bg-[#faf7f2] text-[#5c5763] hover:border-[#b88635]"
+              }`}
+            >
+              {st}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <label
+            htmlFor="hk-worker-filter"
+            className="text-xs font-medium text-[#77727f]"
+          >
+            Worker View:
+          </label>
+          <select
+            id="hk-worker-filter"
+            value={workerFilter}
+            onChange={(e) => setWorkerFilter(e.target.value)}
+            className="rounded-full border border-[#e2d2b7] bg-[#faf7f2] px-4 py-2 text-xs font-medium text-[#171717] outline-none focus:border-[#b88635]"
+          >
+            <option value="All">All Housekeeping Staff</option>
+            {housekeepingWorkers.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.name} ({w.role})
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Daily To-Do Cards */}
+      {visibleTasks.length === 0 ? (
+        <div className="rounded-3xl border border-[#b88635]/15 bg-white p-10 text-center">
+          <h3 className="font-serif text-2xl font-semibold text-[#171717]">
+            All Caught Up!
+          </h3>
+          <p className="mt-2 text-sm text-[#77727f]">
+            No housekeeping tasks match the selected filter right now.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {visibleTasks.map((task) => (
+            <article
+              key={task.id}
+              className="flex flex-col justify-between rounded-3xl border border-[#b88635]/15 bg-white p-6 shadow-[0_10px_30px_rgba(0,0,0,0.04)]"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-[2px] text-[#a87516]">
+                      {task.id} • Room #{task.roomNumber}
+                    </span>
+                    <h3 className="mt-1 font-serif text-xl font-semibold text-[#171717]">
+                      {task.taskTitle}
+                    </h3>
+                    <p className="text-xs font-medium text-[#77727f]">
+                      {task.roomName}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold ${
+                      statusStyles[task.status] || statusStyles.Pending
+                    }`}
+                  >
+                    {task.status}
+                  </span>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span
+                    className={`rounded-full border px-3 py-0.5 text-[11px] font-semibold ${
+                      priorityStyles[task.priority] || priorityStyles.Standard
+                    }`}
+                  >
+                    {task.priority} Priority
+                  </span>
+                  <span className="rounded-full bg-[#faf7f2] px-3 py-0.5 text-[11px] font-medium text-[#5c5763]">
+                    Due: {task.dueTime}
+                  </span>
+                </div>
+
+                <div className="mt-4 rounded-2xl bg-[#faf7f2] p-3.5 text-xs leading-6 text-[#5c5763]">
+                  {task.notes}
+                </div>
+              </div>
+
+              <div className="mt-5 space-y-3 border-t border-[#f0e5d3] pt-4">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[#77727f]">
+                    Assigned to:{" "}
+                    <strong className="text-[#171717]">
+                      {task.assignedToName}
+                    </strong>
+                  </span>
+                  <span className="text-[#a87516]">By {task.assignedBy}</span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {task.status === "Pending" && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateHousekeepingTaskStatus(task.id, "In Progress")
+                      }
+                      className="flex-1 rounded-full bg-[#080d16] px-4 py-2 text-xs font-semibold text-[#d6a64c] transition-colors hover:bg-[#162033]"
+                    >
+                      Start Cleaning →
+                    </button>
+                  )}
+
+                  {task.status !== "Completed" ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateHousekeepingTaskStatus(task.id, "Completed")
+                      }
+                      className="flex-1 rounded-full bg-gradient-to-r from-[#b88635] to-[#d6a64c] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:brightness-110"
+                    >
+                      Mark Complete ✓
+                    </button>
+                  ) : (
+                    <span className="w-full rounded-full bg-emerald-50 py-2 text-center text-xs font-semibold text-emerald-700">
+                      ✓ Room Cleaned &amp; Ready
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};

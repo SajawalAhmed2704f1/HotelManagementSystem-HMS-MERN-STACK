@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { roomsData } from "../../features/rooms/roomsData";
 
 const ITEMS_PER_PAGE = 6;
 
@@ -20,263 +21,9 @@ const destinations = [
   "Islamabad",
 ];
 
-const roomsData = [
-  {
-    id: "deluxe-king",
-    category: "Deluxe Rooms",
-    destination: "Karachi",
-    title: "Deluxe King Room",
-    priceValue: 240,
-    price: "$240",
-    period: "Night",
-    sizeValue: 420,
-    size: "420 sq ft",
-    maxGuests: 2,
-    guests: "2 Guests",
-    bed: "1 King Bed",
-    view: "City Skyline",
-    tag: "Most Popular",
-    description:
-      "Warm ambient lighting, bespoke oak finishes, and a marble rainfall bath overlooking the skyline.",
-    features: ["King Bed", "Rain Shower", "Breakfast Included"],
-    image:
-      "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "premier-twin",
-    category: "Deluxe Rooms",
-    destination: "Lahore",
-    title: "Premier Twin Room",
-    priceValue: 265,
-    price: "$265",
-    period: "Night",
-    sizeValue: 460,
-    size: "460 sq ft",
-    maxGuests: 2,
-    guests: "2 Guests",
-    bed: "2 Queen Beds",
-    view: "Courtyard Garden",
-    tag: "Garden View",
-    description:
-      "Spacious dual-bed sanctuary with a quiet garden balcony, reading lounge, and artisan coffee bar.",
-    features: ["2 Queen Beds", "Private Balcony", "High-Speed Wi-Fi"],
-    image:
-      "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "executive-ocean-suite",
-    category: "Executive Suites",
-    destination: "Karachi",
-    title: "Executive Ocean Suite",
-    priceValue: 420,
-    price: "$420",
-    period: "Night",
-    sizeValue: 740,
-    size: "740 sq ft",
-    maxGuests: 3,
-    guests: "3 Guests",
-    bed: "1 King Bed",
-    view: "Ocean Panorama",
-    tag: "Club Access",
-    description:
-      "Separate living salon, private sunset terrace, and exclusive access to the Luxury Star Executive Lounge.",
-    features: ["Living Salon", "Lounge Access", "Soaking Tub"],
-    image:
-      "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "grand-executive-suite",
-    category: "Executive Suites",
-    destination: "Singapore",
-    title: "Grand Marina Suite",
-    priceValue: 485,
-    price: "$485",
-    period: "Night",
-    sizeValue: 820,
-    size: "820 sq ft",
-    maxGuests: 3,
-    guests: "3 Guests",
-    bed: "1 King Bed",
-    view: "Marina Harbor",
-    tag: "Butler Service",
-    description:
-      "Hand-crafted walnut interiors, private dining nook, and 24-hour dedicated butler service for effortless stays.",
-    features: ["Dining Area", "24/7 Butler", "Airport Transfer"],
-    image:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "royal-presidential-suite",
-    category: "Presidential",
-    destination: "UAE (Dubai)",
-    title: "Royal Presidential Suite",
-    priceValue: 980,
-    price: "$980",
-    period: "Night",
-    sizeValue: 1650,
-    size: "1,650 sq ft",
-    maxGuests: 4,
-    guests: "4 Guests",
-    bed: "2 King Suites",
-    view: "360° Burj Skyline",
-    tag: "Signature Suite",
-    description:
-      "Top-floor penthouse featuring a grand formal dining room, private spa sauna, and wraparound terrace.",
-    features: ["Private Terrace", "Spa Sauna", "Chauffeur Service"],
-    image:
-      "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "garden-family-villa",
-    category: "Family Villas",
-    destination: "Karachi",
-    title: "Garden Pool Villa",
-    priceValue: 690,
-    price: "$690",
-    period: "Night",
-    sizeValue: 1280,
-    size: "1,280 sq ft",
-    maxGuests: 5,
-    guests: "5 Guests",
-    bed: "1 King + 2 Twins",
-    view: "Private Plunge Pool",
-    tag: "Family Favorite",
-    description:
-      "Two-bedroom private villa opening directly onto a heated courtyard plunge pool and shaded cabana.",
-    features: ["2 Bedrooms", "Private Pool", "Kids Welcome Kit"],
-    image:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "bosphorus-deluxe",
-    category: "Deluxe Rooms",
-    destination: "Istanbul",
-    title: "Bosphorus Deluxe King",
-    priceValue: 295,
-    price: "$295",
-    period: "Night",
-    sizeValue: 490,
-    size: "490 sq ft",
-    maxGuests: 2,
-    guests: "2 Guests",
-    bed: "1 King Bed",
-    view: "Strait Terrace",
-    tag: "Historic Wing",
-    description:
-      "Sunlit heritage room pairing plush velvet seating, brass accents, and sweeping waterfront vistas.",
-    features: ["Waterfront View", "Espresso Bar", "Breakfast Included"],
-    image:
-      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "margalla-executive",
-    category: "Executive Suites",
-    destination: "Islamabad",
-    title: "Margalla Executive Suite",
-    priceValue: 390,
-    price: "$390",
-    period: "Night",
-    sizeValue: 710,
-    size: "710 sq ft",
-    maxGuests: 3,
-    guests: "3 Guests",
-    bed: "1 King Bed",
-    view: "Mountain Foothills",
-    tag: "Diplomatic Choice",
-    description:
-      "Serene hillside suite with private study lounge, fireplace ambiance, and bespoke evening turndown.",
-    features: ["Private Study", "Mountain Terrace", "Club Breakfast"],
-    image:
-      "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "palm-horizon-villa",
-    category: "Family Villas",
-    destination: "UAE (Dubai)",
-    title: "Palm Horizon Family Villa",
-    priceValue: 840,
-    price: "$840",
-    period: "Night",
-    sizeValue: 1450,
-    size: "1,450 sq ft",
-    maxGuests: 6,
-    guests: "6 Guests",
-    bed: "2 Kings + Sofa Lounge",
-    view: "Beachfront Lagoon",
-    tag: "6 Guests Max",
-    description:
-      "Expansive multi-bedroom sanctuary with private dining terrace, infinity pool access, and personal host.",
-    features: ["3 Sleeping Zones", "Private Host", "Beach Access"],
-    image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "singapore-sky-king",
-    category: "Deluxe Rooms",
-    destination: "Singapore",
-    title: "Skyline Sanctuary King",
-    priceValue: 310,
-    price: "$310",
-    period: "Night",
-    sizeValue: 500,
-    size: "500 sq ft",
-    maxGuests: 2,
-    guests: "2 Guests",
-    bed: "1 King Bed",
-    view: "City Lights",
-    tag: "Smart Suite",
-    description:
-      "Floor-to-ceiling glass retreat equipped with smart lighting scenes, soundproofing, and rain shower.",
-    features: ["Smart Controls", "Soundproofed", "Fiber Wi-Fi"],
-    image:
-      "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "imperial-penthouse",
-    category: "Presidential",
-    destination: "Istanbul",
-    title: "Imperial Crown Penthouse",
-    priceValue: 1120,
-    price: "$1,120",
-    period: "Night",
-    sizeValue: 1850,
-    size: "1,850 sq ft",
-    maxGuests: 5,
-    guests: "5 Guests",
-    bed: "2 Master Suites",
-    view: "Old City & Sea",
-    tag: "Flagship Crown",
-    description:
-      "Opulent two-level residence with private hammam spa, grand dining salon, and dedicated chauffeur.",
-    features: ["Private Hammam", "Grand Dining", "VIP Chauffeur"],
-    image:
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    id: "royal-heritage-villa",
-    category: "Family Villas",
-    destination: "Lahore",
-    title: "Royal Courtyard Villa",
-    priceValue: 640,
-    price: "$640",
-    period: "Night",
-    sizeValue: 1200,
-    size: "1,200 sq ft",
-    maxGuests: 4,
-    guests: "4 Guests",
-    bed: "1 King + 2 Singles",
-    view: "Private Rose Garden",
-    tag: "Family Retreat",
-    description:
-      "Walled private courtyard residence blending Mughal-inspired archways with modern family comforts.",
-    features: ["Private Courtyard", "Family Dining", "Complimentary Tea"],
-    image:
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85",
-  },
-];
-
 export const RoomsCollection = ({
   onBookRoom,
+  onViewRoom,
   initialDestination = "All Destinations",
   initialGuests = "0",
   searchDates = null,
@@ -618,7 +365,16 @@ export const RoomsCollection = ({
             {paginatedRooms.map((room) => (
               <article
                 key={room.id}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#b88635]/15 bg-white p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl"
+                onClick={() => onViewRoom?.(room)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onViewRoom?.(room);
+                  }
+                }}
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#b88635]/15 bg-white p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-2 hover:border-[#b88635]/50 hover:shadow-xl"
               >
                 {/* Image + Badges */}
                 <div className="relative h-56 w-full overflow-hidden rounded-2xl">
@@ -631,6 +387,10 @@ export const RoomsCollection = ({
 
                   <span className="absolute left-3.5 top-3.5 rounded-full border border-[#d6a64c]/40 bg-[#080d16]/75 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-[#f3d28e] backdrop-blur-sm">
                     {room.destination} • {room.tag}
+                  </span>
+
+                  <span className="absolute bottom-3.5 left-3.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-medium text-white/95 backdrop-blur-sm">
+                    {room.gallery?.length || 1} Photos • View
                   </span>
 
                   <div className="absolute bottom-3.5 right-3.5 rounded-xl bg-gradient-to-r from-[#b88635] to-[#d6a64c] px-3.5 py-1.5 text-white shadow-lg">
@@ -654,7 +414,7 @@ export const RoomsCollection = ({
                     <span>{room.bed}</span>
                   </div>
 
-                  <h3 className="mt-2 font-serif text-2xl font-semibold text-[#171717]">
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-[#171717] transition-colors group-hover:text-[#b88635]">
                     {room.title}
                   </h3>
 
@@ -663,7 +423,7 @@ export const RoomsCollection = ({
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {room.features.map((feature) => (
+                    {room.features.slice(0, 3).map((feature) => (
                       <span
                         key={feature}
                         className="rounded-full bg-[#faf7f2] px-3 py-1 text-xs font-medium text-[#5c5763] ring-1 ring-[#b88635]/15"
@@ -683,7 +443,10 @@ export const RoomsCollection = ({
 
                     <button
                       type="button"
-                      onClick={() => onBookRoom?.(room)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onBookRoom?.(room);
+                      }}
                       className="group/btn inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#b88635] to-[#d6a64c] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:brightness-110"
                     >
                       Book Room

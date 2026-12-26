@@ -20,6 +20,9 @@ const hamburgerItems = [
   { label: "Dining", to: "/dining" },
   { label: "Offers", to: "/offers" },
   { label: "Admin Dashboard", to: "/admin" },
+  { label: "Receptionist Desk", to: "/receptionist" },
+  { label: "Housekeeping To-Do", to: "/housekeeping" },
+  { label: "Laundry To-Do", to: "/laundry" },
   { label: "Feedback", to: "/feedback" },
   { label: "Contact", to: "/contact" },
 ];
@@ -257,6 +260,30 @@ export const Navbar = () => {
                     className="flex w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-xs font-semibold uppercase tracking-wider text-[#e5b45b] transition-colors hover:bg-[#d6a64c]/15"
                   >
                     <span>HMS Admin</span>
+                    <span>→</span>
+                  </Link>
+                  <Link
+                    to="/receptionist"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex w-full items-center justify-between rounded-xl px-3.5 py-1.5 text-left text-xs font-medium text-white/80 transition-colors hover:bg-[#d6a64c]/15 hover:text-[#d6a64c]"
+                  >
+                    <span>Receptionist Desk</span>
+                    <span>→</span>
+                  </Link>
+                  <Link
+                    to="/housekeeping"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex w-full items-center justify-between rounded-xl px-3.5 py-1.5 text-left text-xs font-medium text-white/80 transition-colors hover:bg-[#d6a64c]/15 hover:text-[#d6a64c]"
+                  >
+                    <span>Housekeeping To-Do</span>
+                    <span>→</span>
+                  </Link>
+                  <Link
+                    to="/laundry"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex w-full items-center justify-between rounded-xl px-3.5 py-1.5 text-left text-xs font-medium text-white/80 transition-colors hover:bg-[#d6a64c]/15 hover:text-[#d6a64c]"
+                  >
+                    <span>Laundry To-Do</span>
                     <span>→</span>
                   </Link>
                 </div>
